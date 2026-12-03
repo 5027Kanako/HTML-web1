@@ -1,0 +1,434 @@
+/* =========================================
+   わたしの本棚 スタイルシート
+   テーマ：木の本棚に並んだ背表紙を押すと、本の紹介が出る
+   ========================================= */
+
+/* ----- 色の設定 ----- */
+:root {
+  --color-wall: #f4ece0;     /* かべ（背景）の色 */
+  --color-wood: #a0703f;     /* 本棚の木の色 */
+  --color-wood-dark: #6e4724;/* 本棚の濃い木の色 */
+  --color-paper: #fffdf8;    /* 紙の色 */
+  --color-text: #3b2f28;     /* 文字の色 */
+  --color-muted: #85766a;    /* うすい文字の色 */
+  --color-accent: #c0573a;   /* アクセント（赤茶色） */
+
+  /* 本の色（背表紙と表紙で同じ色を使う） */
+  --book-1: #2a3d5c;  /* 魔女のこども：夜の森のような深い青 */
+  --book-2: #1e5560;  /* 地下図書館の海：深い海のような青緑 */
+  --book-3: #b8452e;  /* 赤（3冊目は .color-3 で赤と青に塗り分けている） */
+  --book-4: #d8b25a;  /* 黄土色 */
+  --book-5: #6b3f5e;  /* ぶどう色 */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;     /* ページ内リンクで、なめらかにスクロール */
+}
+
+body {
+  margin: 0;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  line-height: 1.9;
+  color: var(--color-text);
+  background-color: var(--color-wall);
+}
+
+/* ----- ヘッダー ----- */
+.site-header {
+  padding: 60px 24px 32px;
+  text-align: center;
+}
+
+.site-sub {
+  margin: 0;
+  color: var(--color-accent);
+  letter-spacing: 0.3em;
+  font-size: 0.9rem;
+}
+
+.site-title {
+  margin: 8px 0;
+  font-size: 2.4rem;
+  letter-spacing: 0.15em;
+}
+
+.site-text {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+/* ===== 本棚 ===== */
+.shelf {
+  max-width: 760px;
+  margin: 24px auto 0;
+  padding: 24px 24px 0;
+  /* 本棚の奥の板（少し暗い木の色） */
+  background: linear-gradient(180deg, #8a5d33, #9c6c3e);
+  border: 14px solid var(--color-wood-dark);
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  box-shadow: inset 0 10px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* 本を横に並べる列 */
+.shelf-row {
+  display: flex;
+  align-items: flex-end;       /* 本の下をそろえる */
+  justify-content: center;
+  gap: 6px;
+  min-height: 260px;
+}
+
+/* 棚板 */
+.shelf-board {
+  height: 22px;
+  margin: 0 -38px;
+  background: linear-gradient(180deg, #b8834f, var(--color-wood-dark));
+  border-radius: 3px;
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.3);
+}
+
+/* ----- 背表紙 ----- */
+.spine {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  width: 64px;
+  padding: 16px 0 12px;
+  color: #fffaf0;
+  text-decoration: none;
+  border-radius: 3px 3px 0 0;
+  /* 左右にうすい影をつけて、本の丸みを出す */
+  box-shadow:
+    inset 4px 0 6px rgba(255, 255, 255, 0.15),
+    inset -6px 0 8px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s;
+}
+
+/* マウスをのせると、本を少し引き出したように上に動く */
+.spine:hover {
+  transform: translateY(-14px);
+}
+
+/* 背表紙の文字を縦書きにする */
+.spine-title,
+.spine-author {
+  writing-mode: vertical-rl;
+  letter-spacing: 0.15em;
+}
+
+.spine-title {
+  font-size: 1.05rem;
+  font-weight: bold;
+  /* 背表紙の上下に金色の線 */
+  border-top: 2px solid rgba(242, 201, 76, 0.8);
+  border-bottom: 2px solid rgba(242, 201, 76, 0.8);
+  padding: 8px 0;
+}
+
+.spine-author {
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+/* タイトルが長い本は、文字を小さく・つめて1列におさめる */
+.spine.long .spine-title {
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+
+.spine.long .spine-author {
+  letter-spacing: 0;
+}
+
+/* 厚い本は、背表紙を太くする */
+.spine.thick {
+  width: 84px;
+}
+
+/* 小さい本（文庫本など）は、背表紙を細くする */
+.spine.slim {
+  width: 52px;
+}
+
+/* とても長いタイトルは、さらに文字を小さくする */
+.spine.xlong .spine-title {
+  font-size: 0.72rem;
+  letter-spacing: 0;
+}
+
+.spine.xlong .spine-author {
+  font-size: 0.65rem;
+  letter-spacing: 0;
+}
+
+/* 文庫本サイズ：背を低くして、文字もさらに小さくする */
+.h-bunko { height: 200px; }
+
+.spine.bunko .spine-title {
+  font-size: 0.62rem;
+  padding: 6px 0;
+}
+
+.spine.bunko .spine-author {
+  font-size: 0.55rem;
+}
+
+/* 本の高さ（4種類） */
+.h-xtall { height: 270px; }
+.h-tall  { height: 240px; }
+.h-mid   { height: 215px; }
+.h-short { height: 190px; }
+
+/* 本の色 */
+.color-1 { background-color: var(--book-1); }
+.color-2 { background-color: var(--book-2); }
+/* 赤と青とエスキース：ななめに赤と青で塗り分ける */
+.color-3 {
+  background: linear-gradient(160deg, #b8452e 0 50%, #2f5d9b 50% 100%);
+}
+.color-4 { background-color: var(--book-4); color: #3b2f28; }
+.color-5 { background-color: var(--book-5); }
+
+/* 本立て（L字の金具） */
+.bookend {
+  width: 14px;
+  height: 140px;
+  margin-left: 8px;
+  background: linear-gradient(90deg, #555, #888);
+  border-radius: 2px 2px 0 0;
+}
+
+/* ===== 本の紹介 ===== */
+.details {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* 案内の文 */
+.hint {
+  text-align: center;
+  color: var(--color-muted);
+}
+
+/* 紹介カードは、ふだんはかくしておく */
+.book {
+  display: none;
+  gap: 32px;
+  padding: 32px;
+  background-color: var(--color-paper);
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(59, 47, 40, 0.12);
+}
+
+/* URLの「#book-1」などと同じ id のカードだけ表示する（:target） */
+.book:target {
+  display: flex;
+  animation: open 0.4s ease;
+}
+
+/* どれかのカードが表示されているときは、案内の文をかくす（:has） */
+.details:has(.book:target) .hint {
+  display: none;
+}
+
+/* カードがふわっと出てくる動き */
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 表紙（CSSで描いた本） */
+.cover {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 150px;
+  height: 210px;
+  padding: 16px;
+  color: #fffaf0;
+  font-size: 1.05rem;
+  font-weight: bold;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.1em;
+  border-radius: 2px 8px 8px 2px;
+  /* 左側にとじ目の影、外側に本の影 */
+  box-shadow:
+    inset 10px 0 12px rgba(0, 0, 0, 0.25),
+    6px 8px 14px rgba(0, 0, 0, 0.25);
+}
+
+/* 文庫本の表紙は、ひとまわり小さくする */
+.cover.bunko {
+  width: 124px;
+  height: 180px;
+  padding: 12px;
+  font-size: 0.9rem;
+}
+
+.book-info h2 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.author {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+/* 出版社（著者の下に、少し小さく） */
+.publisher {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+/* ジャンルのタグ */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 0 12px;
+  border: 1px solid var(--color-accent);
+  border-radius: 999px;
+  color: var(--color-accent);
+  font-size: 0.8rem;
+}
+
+.stars {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.stars span {
+  color: #e0a526;
+  letter-spacing: 0.1em;
+}
+
+.book-info h3 {
+  margin: 20px 0 4px;
+  padding-left: 10px;
+  font-size: 1rem;
+  border-left: 4px solid var(--color-accent);
+}
+
+.book-info p {
+  margin-top: 0;
+}
+
+/* 本棚にもどるリンク */
+.back {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--color-accent);
+  font-size: 0.9rem;
+}
+
+/* ----- フッター ----- */
+.footer {
+  padding: 24px;
+  text-align: center;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  border-top: 1px solid #e2d6c4;
+}
+
+/* ----- スマホ向けの調整（画面幅が600px以下のとき） ----- */
+@media (max-width: 600px) {
+  .site-title {
+    font-size: 1.8rem;
+  }
+
+  .shelf {
+    padding: 16px 8px 0;
+    border-width: 8px;
+  }
+
+  .shelf-board {
+    margin: 0 -16px;
+  }
+
+  .shelf-row {
+    gap: 3px;
+    min-height: 200px;
+  }
+
+  .spine {
+    width: 46px;
+  }
+
+  /* 背表紙が細くなるので、文字を小さく・つめて1列におさめる */
+  .spine-title,
+  .spine.long .spine-title {
+    font-size: 0.75rem;
+    letter-spacing: 0;
+    padding: 6px 0;
+  }
+
+  .spine-author {
+    font-size: 0.6rem;
+    letter-spacing: 0;
+  }
+
+  .h-xtall { height: 215px; }
+  .h-tall  { height: 205px; }
+
+  .spine.thick {
+    width: 58px;
+  }
+
+  .spine.slim {
+    width: 38px;
+  }
+
+  .spine.xlong .spine-title {
+    font-size: 0.62rem;
+  }
+
+  .spine.xlong .spine-author {
+    font-size: 0.55rem;
+  }
+
+  .h-bunko { height: 175px; }
+
+  .spine.bunko .spine-title {
+    font-size: 0.55rem;
+  }
+
+  .spine.bunko .spine-author {
+    font-size: 0.5rem;
+  }
+  .h-mid   { height: 170px; }
+  .h-short { height: 150px; }
+
+  .bookend {
+    display: none;
+  }
+
+  /* 紹介カードは、表紙を上・説明を下に並べる */
+  .book:target {
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 20px;
+  }
+}

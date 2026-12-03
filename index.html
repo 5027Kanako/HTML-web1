@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>わたしの本棚 / 好きな本の紹介</title>
+<meta name="description" content="わたしの好きな本を、本棚に並べて紹介しています。">
+<link rel="stylesheet" href="style.css" type="text/css">
+</head>
+
+<body>
+
+<!-- ===== ヘッダー ===== -->
+<header class="site-header">
+ <p class="site-sub">My Bookshelf</p>
+ <h1 class="site-title">わたしの本棚</h1>
+ <p class="site-text">好きな本を並べました。気になる背表紙を押してみてください。</p>
+</header>
+
+<main>
+
+<!-- ===== 本棚 ===== -->
+<section class="shelf" id="shelf">
+ <div class="shelf-row">
+  <a href="#book-1" class="spine color-1 h-tall">
+   <span class="spine-title">魔女のこども</span>
+   <span class="spine-author">バーンヒル</span>
+  </a>
+  <a href="#book-2" class="spine color-2 h-xtall long thick">
+   <span class="spine-title">地下図書館の海</span>
+   <span class="spine-author">モーゲンスターン</span>
+  </a>
+  <a href="#book-3" class="spine color-3 h-bunko xlong slim bunko">
+   <span class="spine-title">赤と青とエスキース</span>
+   <span class="spine-author">青山美智子</span>
+  </a>
+  <a href="#book-4" class="spine color-4 h-tall">
+   <span class="spine-title">蜘蛛の糸</span>
+   <span class="spine-author">芥川龍之介</span>
+  </a>
+  <a href="#book-5" class="spine color-5 h-tall long">
+   <span class="spine-title">注文の多い料理店</span>
+   <span class="spine-author">宮沢賢治</span>
+  </a>
+
+  <!-- 本立て（飾り） -->
+  <div class="bookend"></div>
+ </div>
+ <!-- 棚板 -->
+ <div class="shelf-board"></div>
+</section>
+
+<!-- ===== 本の紹介 ===== -->
+<section class="details">
+
+ <!-- 何も選んでいないときに出る案内 -->
+ <p class="hint">↑ 本棚の背表紙を押すと、ここに紹介が出ます</p>
+
+ <!-- 1冊目 -->
+ <article class="book" id="book-1">
+  <div class="cover color-1">魔女のこども</div>
+  <div class="book-info">
+   <h2>魔女のこども</h2>
+   <p class="author">ケリー・バーンヒル</p>
+   <p class="publisher">出版社：評論社</p>
+   <ul class="tags">
+    <li>小説</li>
+    <li>ファンタジー</li>
+   </ul>
+   <p class="stars">おすすめ度 <span>★★★★★</span></p>
+   <h3>好きなところ</h3>
+   <p>双子の兄弟をなくした主人公の少年が、成長していく姿が好きです。</p>
+   <h3>こんな人におすすめ</h3>
+   <p>現実的なファンタジーが好きな人。</p>
+   <a href="#shelf" class="back">本棚にもどる</a>
+  </div>
+ </article>
+
+ <!-- 2冊目 -->
+ <article class="book" id="book-2">
+  <div class="cover color-2">地下図書館の海</div>
+  <div class="book-info">
+   <h2>地下図書館の海</h2>
+   <p class="author">エリン・モーゲンスターン</p>
+   <p class="publisher">出版社：東京創元社</p>
+   <ul class="tags">
+    <li>小説</li>
+    <li>ファンタジー</li>
+   </ul>
+   <p class="stars">おすすめ度 <span>★★★★☆</span></p>
+   <h3>好きなところ</h3>
+   <p>緻密な描写と、独特な雰囲気が好きです。</p>
+   <h3>こんな人におすすめ</h3>
+   <p>なかなか厚さのある本なので、本好きで、最後まで読む根気のある人。</p>
+   <a href="#shelf" class="back">本棚にもどる</a>
+  </div>
+ </article>
+
+ <!-- 3冊目 -->
+ <article class="book" id="book-3">
+  <div class="cover color-3 bunko">赤と青とエスキース</div>
+  <div class="book-info">
+   <h2>赤と青とエスキース</h2>
+   <p class="author">青山美智子</p>
+   <p class="publisher">出版社：PHP文芸文庫</p>
+   <ul class="tags">
+    <li>小説</li>
+    <li>文庫</li>
+   </ul>
+   <p class="stars">おすすめ度 <span>★★★☆☆</span></p>
+   <h3>好きなところ</h3>
+   <p>短編集を読んでいるような気分になれます。2022年本屋大賞2位の作品です。</p>
+   <h3>こんな人におすすめ</h3>
+   <p>本が小さめで持ち運びやすいので、出かけた先で本を読みたい人。</p>
+   <a href="#shelf" class="back">本棚にもどる</a>
+  </div>
+ </article>
+
+ <!-- 4冊目 -->
+ <article class="book" id="book-4">
+  <div class="cover color-4">蜘蛛の糸</div>
+  <div class="book-info">
+   <h2>蜘蛛の糸</h2>
+   <p class="author">芥川龍之介</p>
+   <ul class="tags">
+    <li>短編</li>
+    <li>寓話</li>
+   </ul>
+   <p class="stars">おすすめ度 <span>★★★☆☆</span></p>
+   <h3>好きなところ</h3>
+   <p>お釈迦さまが、地獄にいる男に一本の蜘蛛の糸をたらすお話です。とても短いのに、読んだあとにいろいろ考えさせられます。</p>
+   <h3>こんな人におすすめ</h3>
+   <p>短いお話をじっくり味わいたい人。</p>
+   <a href="#shelf" class="back">本棚にもどる</a>
+  </div>
+ </article>
+
+ <!-- 5冊目 -->
+ <article class="book" id="book-5">
+  <div class="cover color-5">注文の多い料理店</div>
+  <div class="book-info">
+   <h2>注文の多い料理店</h2>
+   <p class="author">宮沢賢治</p>
+   <ul class="tags">
+    <li>童話</li>
+    <li>ふしぎ</li>
+   </ul>
+   <p class="stars">おすすめ度 <span>★★★★★</span></p>
+   <h3>好きなところ</h3>
+   <p>山で道に迷った二人の紳士が、ふしぎな西洋料理店に入るお話です。お店の「注文」の意味がわかったときのドキッとする感じが楽しいです。</p>
+   <h3>こんな人におすすめ</h3>
+   <p>少しこわくて、おもしろいお話が好きな人。</p>
+   <a href="#shelf" class="back">本棚にもどる</a>
+  </div>
+ </article>
+
+</section>
+
+</main>
+
+<footer class="footer">
+<p>わたしの本棚（練習用のサイトです。）</p>
+</footer>
+
+</body>
+</html>
