@@ -156,6 +156,11 @@ body {
   width: 52px;
 }
 
+/* slim よりさらに薄い本 */
+.spine.thin {
+  width: 40px;
+}
+
 /* とても長いタイトルは、さらに文字を小さくする */
 .spine.xlong .spine-title {
   font-size: 0.72rem;
@@ -399,6 +404,10 @@ body {
 
   .spine.slim {
     width: 38px;
+  }
+
+  .spine.thin {
+    width: 30px;
   }
 
   .spine.xlong .spine-title {
